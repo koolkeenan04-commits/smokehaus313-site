@@ -3,285 +3,222 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Smokehaus 313 | Detroit Storefront</title>
+    <title>Smoke Haus 313 | Smoke shop in Detroit</title>
     <meta
       name="description"
-      content="Smokehaus 313 is a Detroit storefront smoke shop with 21+ access, posted hours, Instagram updates, and a bold neon-street look."
+      content="Smoke Haus 313 is a smoke shop in Detroit for adults 21 and up. See today's hours, what's on the shelves, and message us on Instagram."
     />
-    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <meta property="og:title" content="Smoke Haus 313" />
+    <meta
+      property="og:description"
+      content="Smoke shop in Detroit, 21 and up. Hours and stock questions on Instagram @smoke_haus313."
+    />
+    <meta name="theme-color" content="#201c1d" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
-    <script>
-      try {
-        if (sessionStorage.getItem("smokehaus313-age-ok") === "true") {
-          document.documentElement.classList.add("age-ok");
-        }
-      } catch (error) {}
-    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
   </head>
-  <body class="gate-open">
-    <div class="age-gate" data-age-gate>
-      <div class="age-gate__backdrop"></div>
-      <section class="age-gate__panel" aria-labelledby="age-gate-title">
-        <div class="age-gate__logo">
-          <img src="./assets/logo.png" alt="Smokehaus 313 logo" />
-        </div>
-        <p class="age-gate__eyebrow">21+ only</p>
-        <h1 id="age-gate-title">Step into Smokehaus 313</h1>
-        <p class="age-gate__copy">
-          This storefront site is for visitors 21 and older. Drop your date of
-          birth below to enter.
-        </p>
+  <body>
+    <dialog class="age-check" aria-labelledby="age-check-title" data-age-check>
+      <img
+        class="age-check__logo"
+        src="/assets/logo.webp"
+        alt="Smoke Haus 313"
+        width="120"
+        height="120"
+      />
+      <h2 id="age-check-title">Are you 21 or older?</h2>
+      <p>You have to be 21 to shop with us, in the store or on here.</p>
+      <div class="age-check__actions">
+        <button class="button button--red" type="button" data-age-yes>Yes, I'm 21+</button>
+        <a class="button button--plain" href="https://www.google.com/">No, take me back</a>
+      </div>
+    </dialog>
+    <script>
+      // Open the age check before first paint so the page never shows unchecked.
+      (function () {
+        var gate = document.querySelector("[data-age-check]");
+        var ok = false;
+        try {
+          ok = localStorage.getItem("smokehaus313-21") === "yes";
+        } catch (error) {}
+        if (!ok && gate.showModal) gate.showModal();
+      })();
+    </script>
 
-        <form class="age-gate__form" data-age-form>
-          <label>
-            <span>Month</span>
-            <input
-              type="text"
-              inputmode="numeric"
-              maxlength="2"
-              placeholder="MM"
-              aria-label="Birth month"
-              data-age-month
-            />
-          </label>
-          <label>
-            <span>Day</span>
-            <input
-              type="text"
-              inputmode="numeric"
-              maxlength="2"
-              placeholder="DD"
-              aria-label="Birth day"
-              data-age-day
-            />
-          </label>
-          <label>
-            <span>Year</span>
-            <input
-              type="text"
-              inputmode="numeric"
-              maxlength="4"
-              placeholder="YYYY"
-              aria-label="Birth year"
-              data-age-year
-            />
-          </label>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-          <div class="age-gate__actions">
-            <button class="button button-neon" type="submit">Enter site</button>
-            <button class="button button-ghost" type="button" data-age-exit>
-              Not 21+
-            </button>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <img src="/assets/logo.webp" alt="" width="48" height="48" />
+        <span>Smoke Haus 313</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#shop" hidden data-shop-link>Shop</a>
+        <a href="#shelves">Shelves</a>
+        <a href="#hours">Hours</a>
+        <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">Instagram</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero__text">
+          <h1>Smoke Haus <span>313</span></h1>
+          <p class="hero__lede">
+            A smoke shop in Detroit. Come in, look around, ask us anything.
+          </p>
+          <p class="status" data-status aria-live="polite">Checking today's hours</p>
+          <div class="hero__actions">
+            <a class="button button--red" href="#hours">See this week's hours</a>
+            <a
+              class="button button--plain"
+              href="https://www.instagram.com/smoke_haus313/"
+              target="_blank"
+              rel="noreferrer"
+            >DM us on Instagram</a>
           </div>
-        </form>
-
-        <p class="age-gate__error" data-age-error aria-live="polite"></p>
+        </div>
+        <img
+          class="hero__sign"
+          src="/assets/logo.webp"
+          alt="Smoke Haus 313 logo, a red house with smoke rising off the roof"
+          width="348"
+          height="348"
+          fetchpriority="high"
+        />
       </section>
-    </div>
 
-    <div class="page-shell">
-      <header class="site-header">
-        <a class="brand-chip" href="./index.html" aria-label="Smokehaus 313 home">
-          <span class="brand-chip__stamp">313</span>
-          <span class="brand-chip__copy">
-            <strong>Smokehaus 313</strong>
-            <small>Detroit storefront smoke shop</small>
-          </span>
-        </a>
+      <!-- Shopify product board. Stays hidden until data-shopify-enabled is "true" and the collection is public. -->
+      <section
+        class="shop"
+        id="shop"
+        aria-labelledby="shop-title"
+        hidden
+        data-shopify-catalog
+        data-shopify-enabled="false"
+      >
+        <h2 id="shop-title">In the store right now</h2>
+        <p class="section-note">In-store prices. No online ordering, come grab it.</p>
+        <div data-shopify-mount></div>
+        <p class="section-note" data-shopify-error hidden>
+          The product list didn't load. DM us on Instagram and we'll tell you what's in.
+        </p>
+        <template data-shopify-template>
+          <shopify-store
+            store-domain="https://qb031j-sr.myshopify.com"
+            country="US"
+            language="en"
+          ></shopify-store>
+          <shopify-context type="collection" handle="smokehaus-313-shop">
+            <template>
+              <shopify-list-context
+                class="shop__grid"
+                type="product"
+                query="collection.products"
+                first="12"
+              >
+                <template>
+                  <article class="product">
+                    <shopify-media
+                      query="product.selectedOrFirstAvailableVariant.image"
+                      width="400"
+                      height="400"
+                      max-images="1"
+                    ></shopify-media>
+                    <h3><shopify-data query="product.title"></shopify-data></h3>
+                    <p>
+                      <shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
+                    </p>
+                  </article>
+                </template>
+              </shopify-list-context>
+            </template>
+            <p class="section-note" shopify-loading-placeholder>Loading what's in stock…</p>
+          </shopify-context>
+        </template>
+      </section>
 
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          data-nav-toggle
-        >
-          <span class="nav-toggle__bar"></span>
-          <span class="nav-toggle__bar"></span>
-          <span class="nav-toggle__bar"></span>
-          <span class="visually-hidden">Menu</span>
-        </button>
+      <!-- General smoke shop categories. Check them against the real shelves before launch. -->
+      <section class="shelves" id="shelves" aria-labelledby="shelves-title">
+        <h2 id="shelves-title">On the shelves</h2>
+        <ul class="shelf-list">
+          <li>
+            <h3>Papers &amp; cones</h3>
+            <p>Rolling papers, pre-rolled cones, wraps, tips and trays.</p>
+          </li>
+          <li>
+            <h3>Glass</h3>
+            <p>Hand pipes, water pipes and bubblers.</p>
+          </li>
+          <li>
+            <h3>Vapes</h3>
+            <p>Disposables, batteries and chargers.</p>
+          </li>
+          <li>
+            <h3>Grinders</h3>
+            <p>Pocket size on up.</p>
+          </li>
+          <li>
+            <h3>Lighters &amp; torches</h3>
+            <p>Everyday lighters and refillable torches.</p>
+          </li>
+          <li>
+            <h3>The small stuff</h3>
+            <p>Jars, screens, cleaner, all the things you run out of.</p>
+          </li>
+        </ul>
+        <p class="section-note">
+          Stock moves fast. After something specific? DM us before you make the trip.
+        </p>
+      </section>
 
-        <nav class="site-nav" id="primary-nav" aria-label="Primary" data-nav>
-          <a href="./index.html" aria-current="page">Home</a>
-          <a href="./pull-up.html">Pull Up</a>
-          <a href="./shelves.html">Shelves</a>
-          <a href="./shop.html">Shop</a>
-          <a href="./hours.html">Hours</a>
-          <a href="./contact.html">Contact</a>
-        </nav>
-
-        <a
-          class="button button-ghost header-cta"
-          href="https://www.instagram.com/smoke_haus313/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Hit the IG
-        </a>
-      </header>
-
-      <main id="top">
-        <section class="hero" data-reveal>
-          <div class="hero__copy">
-            <p class="section-mark">Detroit smoke shop energy</p>
-            <h1>
-              Smokehaus 313
-              <span>Street-lit storefront. Loud color. No fake polish.</span>
-            </h1>
-            <p class="hero__lede">
-              The whole spot now lives across its own pages. Less scrolling,
-              more pull-up: check the vibe, scan the shelves, catch the hours,
-              and tap in on the gram.
-            </p>
-
-            <div class="hero__actions">
-              <a class="button button-neon" href="./shop.html">Browse the shop</a>
-              <a class="button button-ghost" href="./pull-up.html">Tour the layout</a>
-            </div>
-
-            <ul class="hero__tags" aria-label="Highlights">
-              <li>21+ storefront</li>
-              <li>Products still loading in</li>
-              <li>Photos can drop in later</li>
-            </ul>
-          </div>
-
-          <div class="hero__stack">
-            <article class="logo-poster">
-              <span class="sticker">Front window</span>
-              <img src="./assets/logo.png" alt="Smokehaus 313 logo" />
-            </article>
-
-            <article class="status-panel">
-              <div>
-                <p class="status-panel__label">Right now</p>
-                <p class="status-panel__value" data-open-status>Checking hours...</p>
-              </div>
-              <span class="status-panel__badge">21+</span>
-            </article>
-          </div>
-        </section>
-
-        <section class="ticker" aria-label="Smokehaus broadcast">
-          <div class="ticker__track">
-            <span>Smokehaus 313</span>
-            <span>Detroit storefront</span>
-            <span>21+ only</span>
-            <span>Hours posted</span>
-            <span>Instagram updates</span>
-            <span>Smokehaus 313</span>
-            <span>Detroit storefront</span>
-            <span>21+ only</span>
-            <span>Hours posted</span>
-            <span>Instagram updates</span>
-          </div>
-        </section>
-
-        <section class="explore" aria-labelledby="explore-title">
-          <div class="section-head" data-reveal>
-            <p class="section-mark">Find your way around</p>
-            <h2 id="explore-title">Every corner of the shop, one tap away.</h2>
-          </div>
-
-          <div class="explore__grid">
-            <a class="explore-card" href="./pull-up.html" data-reveal>
-              <span class="explore-card__tag">The vibe</span>
-              <h3>Pull Up</h3>
-              <p>
-                What the spot is about, how it feels when you walk in, and
-                where the real shop photos land.
-              </p>
-              <span class="explore-card__cue" aria-hidden="true">Slide through &rarr;</span>
-            </a>
-
-            <a class="explore-card explore-card--hot" href="./shelves.html" data-reveal style="--reveal-delay: 80ms">
-              <span class="explore-card__tag">Shelf talk</span>
-              <h3>Shelves</h3>
-              <p>
-                Staples, fresh arrivals, brands, and shop picks. Broad for now,
-                loaded with real names soon.
-              </p>
-              <span class="explore-card__cue" aria-hidden="true">Scan the shelves &rarr;</span>
-            </a>
-
-            <a class="explore-card" href="./shop.html" data-reveal style="--reveal-delay: 160ms">
-              <span class="explore-card__tag">Live inventory</span>
-              <h3>Shop</h3>
-              <p>
-                The Shopify-powered product board for featured picks and fresh
-                drops available at the storefront.
-              </p>
-              <span class="explore-card__cue" aria-hidden="true">Browse the drop &rarr;</span>
-            </a>
-
-            <a class="explore-card" href="./hours.html" data-reveal style="--reveal-delay: 240ms">
-              <span class="explore-card__tag">Know before you go</span>
-              <h3>Hours</h3>
-              <p>
-                Weekly hours with a live open-or-closed check, plus where the
-                address and pin drop will live.
-              </p>
-              <span class="explore-card__cue" aria-hidden="true">Check the board &rarr;</span>
-            </a>
-
-            <a class="explore-card" href="./contact.html" data-reveal style="--reveal-delay: 320ms">
-              <span class="explore-card__tag">Tap in</span>
-              <h3>Contact</h3>
-              <p>
-                DMs open on Instagram. Phone number and street address get
-                plugged in before the final push.
-              </p>
-              <span class="explore-card__cue" aria-hidden="true">Say what&apos;s up &rarr;</span>
-            </a>
-          </div>
-        </section>
-
-        <section class="cta-band" data-reveal>
-          <div>
-            <p class="section-mark">Stay posted</p>
-            <h2>Fresh drops and updates hit the gram first.</h2>
-          </div>
-          <a
-            class="button button-neon"
-            href="https://www.instagram.com/smoke_haus313/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Follow on Instagram
-          </a>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div>
-          <strong>Smokehaus 313</strong>
-          <p>Storefront site. 21+ only. No online ordering yet.</p>
+      <section class="board" id="hours" aria-labelledby="hours-title">
+        <div class="board__hours">
+          <h2 id="hours-title">Hours</h2>
+          <p class="status" data-status aria-live="polite">Checking today's hours</p>
+          <!-- The only place hours live. app.js reads data-open/data-close (24h, Eastern). -->
+          <table class="hours">
+            <caption class="visually-hidden">Weekly hours, Eastern time</caption>
+            <tbody>
+              <tr data-day="Mon" data-open="12:00" data-close="18:00"><th scope="row">Monday</th><td>12 – 6 PM</td></tr>
+              <tr data-day="Tue" data-open="10:00" data-close="16:00"><th scope="row">Tuesday</th><td>10 AM – 4 PM</td></tr>
+              <tr data-day="Wed" data-open="12:00" data-close="18:00"><th scope="row">Wednesday</th><td>12 – 6 PM</td></tr>
+              <tr data-day="Thu" data-open="12:00" data-close="18:00"><th scope="row">Thursday</th><td>12 – 6 PM</td></tr>
+              <tr data-day="Fri" data-open="12:00" data-close="19:00"><th scope="row">Friday</th><td>12 – 7 PM</td></tr>
+              <tr data-day="Sat" data-open="11:00" data-close="19:00"><th scope="row">Saturday</th><td>11 AM – 7 PM</td></tr>
+              <tr data-day="Sun" data-open="13:00" data-close="18:00"><th scope="row">Sunday</th><td>1 – 6 PM</td></tr>
+            </tbody>
+          </table>
         </div>
-        <nav class="site-footer__links" aria-label="Footer">
-          <a href="./index.html">Home</a>
-          <a href="./pull-up.html">Pull Up</a>
-          <a href="./shelves.html">Shelves</a>
-          <a href="./shop.html">Shop</a>
-          <a href="./hours.html">Hours</a>
-          <a href="./contact.html">Contact</a>
+        <div class="board__visit" id="visit">
+          <h2>Finding us</h2>
+          <p>
+            We're in Detroit. The street address goes up here soon. Until then,
+            send us a DM and we'll point you in.
+          </p>
           <a
+            class="button button--red"
             href="https://www.instagram.com/smoke_haus313/"
             target="_blank"
             rel="noreferrer"
-          >
-            Instagram
-          </a>
-        </nav>
-      </footer>
-    </div>
+          >Message @smoke_haus313</a>
+          <p class="board__fine">Bring a valid ID.</p>
+        </div>
+      </section>
+    </main>
 
-    <script src="./app.js"></script>
+    <footer class="site-footer">
+      <p><strong>Smoke Haus 313</strong>, Detroit. 21 and up.</p>
+      <p>
+        <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">@smoke_haus313</a>
+      </p>
+    </footer>
   </body>
 </html>
