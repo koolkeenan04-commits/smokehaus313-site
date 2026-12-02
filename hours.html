@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hours &amp; Instagram | Smoke Haus 313</title>
+    <meta
+      name="description"
+      content="Smoke Haus 313 hours, Detroit time, with a live open or closed sign. Follow @smoke_haus313 on Instagram for updates."
+    />
+    <meta property="og:title" content="Hours | Smoke Haus 313" />
+    <meta name="theme-color" content="#201c1d" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <dialog class="age-check" aria-labelledby="age-check-title" data-age-check>
+      <img src="/assets/logo.webp" alt="Smoke Haus 313" width="150" height="150" />
+      <h2 id="age-check-title">Are you 21 or older?</h2>
+      <p>You have to be 21 to shop with us, in the store or on here.</p>
+      <div class="age-check__actions">
+        <button class="button" type="button" data-age-yes>Yes, I'm 21+</button>
+        <a class="button button--ghost" href="https://www.google.com/">No, take me back</a>
+      </div>
+    </dialog>
+    <script>
+      (function () {
+        var gate = document.querySelector("[data-age-check]");
+        var ok = false;
+        try { ok = localStorage.getItem("smokehaus313-21") === "yes"; } catch (error) {}
+        if (!ok && gate.showModal) gate.showModal();
+      })();
+    </script>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img src="/assets/logo.webp" alt="" width="54" height="54" />
+          <span>Smoke Haus 313</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/shop">Shop</a>
+          <a href="/hours" aria-current="page">Hours</a>
+          <a class="nav-ig" href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <h1 class="lettered">Hours
+          <svg class="title-smoke" viewBox="0 0 90 120" aria-hidden="true">
+            <path d="M30 116 C10 96 46 84 26 62 C10 44 40 30 28 6" />
+            <path d="M52 116 C70 98 40 86 60 66 C76 50 54 36 64 16" />
+          </svg>
+          </h1>
+          <p>When the sign's lit, we're open. All times are Detroit time.</p>
+        </div>
+      </section>
+
+      <div class="wrap hours-layout">
+        <div>
+          <div class="neon" data-neon>
+            <svg viewBox="0 0 460 110" aria-hidden="true">
+              <text class="neon-open" data-neon-word x="230" y="88" text-anchor="middle">OPEN</text>
+            </svg>
+            <p class="status" data-status aria-live="polite">Checking if we're open</p>
+          </div>
+
+          <section class="placard" aria-labelledby="week-title">
+            <h2 id="week-title">This week</h2>
+            <p class="tz">Eastern time</p>
+            <table class="hours">
+              <caption class="visually-hidden">Weekly hours</caption>
+              <tbody data-hours-table></tbody>
+            </table>
+            <noscript><p>Hours are on our Instagram, @smoke_haus313.</p></noscript>
+          </section>
+        </div>
+
+        <div>
+          <section class="side-card ig-card" aria-labelledby="ig-title" data-reveal>
+            <h2 id="ig-title">Instagram</h2>
+            <p class="handle">@smoke_haus313</p>
+            <p>Updates and hour changes go up here first. DM us with stock questions too.</p>
+            <a class="button" href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>
+              Follow on Instagram
+            </a>
+          </section>
+
+          <section class="side-card" aria-labelledby="find-title" data-reveal style="--delay: 120ms">
+            <h2 id="find-title">Finding us</h2>
+            <p>
+              We're in Detroit. The street address goes up here soon. Until then,
+              send us a DM and we'll point you in.
+            </p>
+            <p>Bring a valid ID.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-brand">
+          <span class="plate">313</span>
+          <p>Smoke Haus 313, Detroit. 21 and up.</p>
+        </div>
+        <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">@smoke_haus313</a>
+        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause the smoke</button>
+      </div>
+    </footer>
+  </body>
+</html>

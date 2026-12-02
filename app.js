@@ -1,5 +1,18 @@
+// Weekly hours, Detroit time, 24h. This is the only place hours live: the Hours page
+// table, the "Today" card and every open/closed line are built from it.
+const HOURS = [
+  { day: "Mon", name: "Monday", open: "12:00", close: "18:00" },
+  { day: "Tue", name: "Tuesday", open: "10:00", close: "16:00" },
+  { day: "Wed", name: "Wednesday", open: "12:00", close: "18:00" },
+  { day: "Thu", name: "Thursday", open: "12:00", close: "18:00" },
+  { day: "Fri", name: "Friday", open: "12:00", close: "19:00" },
+  { day: "Sat", name: "Saturday", open: "11:00", close: "19:00" },
+  { day: "Sun", name: "Sunday", open: "13:00", close: "18:00" }
+];
+
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const AGE_KEY = "smokehaus313-21";
+const MOTION_KEY = "smokehaus313-motion";
 
 function toMinutes(time) {
   const [hours, minutes] = time.split(":").map(Number);
@@ -15,8 +28,12 @@ function formatTime(totalMinutes) {
   return minutes ? `${hour12}:${String(minutes).padStart(2, "0")} ${suffix}` : `${hour12} ${suffix}`;
 }
 
+function formatRange(entry) {
+  return `${formatTime(toMinutes(entry.open))} – ${formatTime(toMinutes(entry.close))}`;
+}
+
 // The shop runs on Detroit time, whatever the visitor's clock says.
-function easternNow() {
+function detroitNow() {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Detroit",
     weekday: "short",
@@ -28,48 +45,63 @@ function easternNow() {
   return { day: value("weekday"), minutes: Number(value("hour")) * 60 + Number(value("minute")) };
 }
 
-function readSchedule() {
-  const schedule = {};
-  document.querySelectorAll(".hours [data-day]").forEach((row) => {
-    schedule[row.dataset.day] = {
-      row,
-      open: toMinutes(row.dataset.open),
-      close: toMinutes(row.dataset.close)
-    };
-  });
-  return schedule;
+function hoursFor(day) {
+  return HOURS.find((entry) => entry.day === day);
 }
 
-function statusText(schedule, now) {
-  const today = schedule[now.day];
-  if (today && now.minutes >= today.open && now.minutes < today.close) {
-    return { open: true, text: `Open now, until ${formatTime(today.close)}` };
-  }
-  if (today && now.minutes < today.open) {
-    return { open: false, text: `Closed right now. Opens today at ${formatTime(today.open)}` };
+function getStatus(now) {
+  const today = hoursFor(now.day);
+  if (today) {
+    const open = toMinutes(today.open);
+    const close = toMinutes(today.close);
+    if (now.minutes >= open && now.minutes < close) {
+      return { open: true, text: `Open now, until ${formatTime(close)}` };
+    }
+    if (now.minutes < open) {
+      return { open: false, text: `Closed right now. Opens today at ${formatTime(open)}` };
+    }
   }
   const start = DAYS.indexOf(now.day);
   for (let offset = 1; offset <= 7; offset += 1) {
     const day = DAYS[(start + offset) % 7];
-    if (schedule[day]) {
-      const when = offset === 1 ? "tomorrow" : day;
-      return { open: false, text: `Closed right now. Opens ${when} at ${formatTime(schedule[day].open)}` };
+    const next = hoursFor(day);
+    if (next) {
+      const when = offset === 1 ? "tomorrow" : next.name;
+      return { open: false, text: `Closed right now. Opens ${when} at ${formatTime(toMinutes(next.open))}` };
     }
   }
   return { open: false, text: "Check Instagram for hours" };
 }
 
-function renderHours() {
-  const schedule = readSchedule();
-  const now = easternNow();
-  const status = statusText(schedule, now);
+function buildHoursTable() {
+  const body = document.querySelector("[data-hours-table]");
+  if (!body) return;
+  body.innerHTML = HOURS.map(
+    (entry) => `<tr data-day="${entry.day}"><th scope="row">${entry.name}</th><td>${formatRange(entry)}</td></tr>`
+  ).join("");
+}
 
-  Object.entries(schedule).forEach(([day, entry]) => {
-    entry.row.classList.toggle("is-today", day === now.day);
+function renderHours() {
+  const now = detroitNow();
+  const status = getStatus(now);
+  const today = hoursFor(now.day);
+
+  document.querySelectorAll("[data-status]").forEach((el) => {
+    el.textContent = status.text;
+    el.classList.toggle("is-open", status.open);
   });
-  document.querySelectorAll("[data-status]").forEach((target) => {
-    target.textContent = status.text;
-    target.classList.toggle("is-open", status.open);
+  document.querySelectorAll("[data-today-hours]").forEach((el) => {
+    el.textContent = today ? `${today.name}: ${formatRange(today)}` : "Closed today";
+  });
+  document.querySelectorAll("[data-hours-table] tr").forEach((row) => {
+    row.classList.toggle("is-today", row.dataset.day === now.day);
+  });
+  // The house windows and the neon sign light up only while the shop is open.
+  document.querySelectorAll("[data-haus], [data-neon]").forEach((el) => {
+    el.classList.toggle("is-open", status.open);
+  });
+  document.querySelectorAll("[data-neon-word]").forEach((el) => {
+    el.textContent = status.open ? "OPEN" : "CLOSED";
   });
 }
 
@@ -94,6 +126,55 @@ function setupAgeCheck() {
   });
 }
 
+// Smoke loops forever, so visitors get a pause button (remembered across pages).
+function setupMotionToggle() {
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll("[data-motion-toggle]");
+  let paused = false;
+  try {
+    paused = localStorage.getItem(MOTION_KEY) === "paused";
+  } catch (error) {}
+
+  const apply = () => {
+    root.classList.toggle("motion-paused", paused);
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(paused));
+      button.textContent = paused ? "Play the smoke" : "Pause the smoke";
+    });
+  };
+
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      paused = !paused;
+      try {
+        localStorage.setItem(MOTION_KEY, paused ? "paused" : "playing");
+      } catch (error) {}
+      apply();
+    })
+  );
+  apply();
+}
+
+function setupReveals() {
+  const items = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("is-in"));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  items.forEach((item) => observer.observe(item));
+}
+
 function loadShopifyCatalog() {
   const catalog = document.querySelector("[data-shopify-catalog]");
   if (!catalog || catalog.dataset.shopifyEnabled !== "true") return;
@@ -104,7 +185,6 @@ function loadShopifyCatalog() {
   if (!mount || !template) return;
 
   catalog.hidden = false;
-  document.querySelectorAll("[data-shop-link]").forEach((link) => (link.hidden = false));
   mount.append(template.content.cloneNode(true));
 
   const script = document.createElement("script");
@@ -118,6 +198,9 @@ function loadShopifyCatalog() {
 }
 
 setupAgeCheck();
+setupMotionToggle();
+buildHoursTable();
 renderHours();
 setInterval(renderHours, 60 * 1000);
+setupReveals();
 loadShopifyCatalog();

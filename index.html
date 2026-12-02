@@ -6,48 +6,37 @@
     <title>Smoke Haus 313 | Smoke shop in Detroit</title>
     <meta
       name="description"
-      content="Smoke Haus 313 is a smoke shop in Detroit for adults 21 and up. See today's hours, what's on the shelves, and message us on Instagram."
+      content="Smoke Haus 313 is a smoke shop in Detroit for adults 21 and up. See if we're open right now, what's on the shelves, and where to find us on Instagram."
     />
     <meta property="og:title" content="Smoke Haus 313" />
-    <meta
-      property="og:description"
-      content="Smoke shop in Detroit, 21 and up. Hours and stock questions on Instagram @smoke_haus313."
-    />
+    <meta property="og:description" content="Smoke shop in Detroit, 21 and up. @smoke_haus313" />
     <meta name="theme-color" content="#201c1d" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800;900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
     <script src="/app.js" defer></script>
   </head>
   <body>
     <dialog class="age-check" aria-labelledby="age-check-title" data-age-check>
-      <img
-        class="age-check__logo"
-        src="/assets/logo.webp"
-        alt="Smoke Haus 313"
-        width="120"
-        height="120"
-      />
+      <img src="/assets/logo.webp" alt="Smoke Haus 313" width="150" height="150" />
       <h2 id="age-check-title">Are you 21 or older?</h2>
       <p>You have to be 21 to shop with us, in the store or on here.</p>
       <div class="age-check__actions">
-        <button class="button button--red" type="button" data-age-yes>Yes, I'm 21+</button>
-        <a class="button button--plain" href="https://www.google.com/">No, take me back</a>
+        <button class="button" type="button" data-age-yes>Yes, I'm 21+</button>
+        <a class="button button--ghost" href="https://www.google.com/">No, take me back</a>
       </div>
     </dialog>
     <script>
-      // Open the age check before first paint so the page never shows unchecked.
       (function () {
         var gate = document.querySelector("[data-age-check]");
         var ok = false;
-        try {
-          ok = localStorage.getItem("smokehaus313-21") === "yes";
-        } catch (error) {}
+        try { ok = localStorage.getItem("smokehaus313-21") === "yes"; } catch (error) {}
         if (!ok && gate.showModal) gate.showModal();
       })();
     </script>
@@ -55,170 +44,182 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand" href="/">
-        <img src="/assets/logo.webp" alt="" width="48" height="48" />
-        <span>Smoke Haus 313</span>
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="#shop" hidden data-shop-link>Shop</a>
-        <a href="#shelves">Shelves</a>
-        <a href="#hours">Hours</a>
-        <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">Instagram</a>
-      </nav>
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img src="/assets/logo.webp" alt="" width="54" height="54" />
+          <span>Smoke Haus 313</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/shop">Shop</a>
+          <a href="/hours">Hours</a>
+          <a class="nav-ig" href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>
+          </a>
+        </nav>
+      </div>
     </header>
 
     <main id="main">
       <section class="hero">
-        <div class="hero__text">
-          <h1>Smoke Haus <span>313</span></h1>
-          <p class="hero__lede">
-            A smoke shop in Detroit. Come in, look around, ask us anything.
-          </p>
-          <p class="status" data-status aria-live="polite">Checking today's hours</p>
-          <div class="hero__actions">
-            <a class="button button--red" href="#hours">See this week's hours</a>
-            <a
-              class="button button--plain"
-              href="https://www.instagram.com/smoke_haus313/"
-              target="_blank"
-              rel="noreferrer"
-            >DM us on Instagram</a>
+        <div class="wrap">
+          <div class="hero__text">
+            <h1>
+              <span class="line">Pull up</span>
+              <span class="line lettered">to the Haus.</span>
+            </h1>
+            <p class="hero__lede">
+              Smoke shop in Detroit, 21 and up. Come in, look around, ask us anything.
+            </p>
+            <p class="status" data-status aria-live="polite">Checking if we're open</p>
+            <div class="hero__actions">
+              <a class="button" href="/shop">See what's in the shop</a>
+              <a class="button button--ghost" href="/hours">Hours &amp; Instagram</a>
+            </div>
+          </div>
+
+          <!-- The logo, redrawn: the windows light up while the shop is open. -->
+          <svg class="haus" data-haus viewBox="0 0 640 640" role="img" aria-labelledby="haus-title">
+            <title id="haus-title">Smoke Haus 313: a red house with neon smoke curling off it</title>
+            <defs>
+              <path id="smoke-arc" d="M 100 262 Q 320 22 540 262" />
+              <filter id="grain" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="noise" />
+                <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.75" result="specks" />
+                <feComposite in="specks" in2="SourceGraphic" operator="in" result="clipped" />
+                <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="clipped" /></feMerge>
+              </filter>
+            </defs>
+
+            <g class="smoke-side">
+              <path class="wisp wisp--pink" d="M232 352 C170 350 205 300 160 290 C115 280 150 236 120 220 C98 208 112 182 104 168" />
+              <path class="wisp wisp--cyan" d="M408 352 C470 350 435 300 480 290 C525 280 490 236 520 220 C542 208 528 182 536 168" />
+              <path class="wisp wisp--lime" d="M420 340 C468 334 458 302 498 296 C530 290 514 258 544 242" />
+            </g>
+
+            <g class="puffs" aria-hidden="true">
+              <circle class="puff" cx="403" cy="226" r="9" />
+              <circle class="puff" cx="403" cy="226" r="9" />
+              <circle class="puff" cx="403" cy="226" r="9" />
+              <circle class="puff" cx="403" cy="226" r="9" />
+            </g>
+
+            <text class="smoke-word" font-size="96" text-anchor="middle">
+              <textPath href="#smoke-arc" startOffset="50%"><tspan>S</tspan><tspan>M</tspan><tspan>O</tspan><tspan>K</tspan><tspan>E</tspan></textPath>
+            </text>
+
+            <g class="house">
+              <rect x="392" y="232" width="22" height="50" fill="#e0119d" />
+              <rect x="204" y="296" width="232" height="136" fill="#a80000" filter="url(#grain)" />
+              <polygon points="176,306 320,222 464,306" fill="#a80000" stroke="#c8dc1e" stroke-width="6" stroke-linejoin="round" filter="url(#grain)" />
+              <g>
+                <rect class="window-glass" x="222" y="318" width="66" height="32" />
+                <rect x="222" y="318" width="66" height="32" fill="none" stroke="#c8dc1e" stroke-width="4" />
+                <path d="M244 318v32M266 318v32" stroke="#201c1d" stroke-width="3" />
+                <rect x="214" y="350" width="82" height="7" fill="#c8dc1e" />
+              </g>
+              <g>
+                <rect class="window-glass" x="352" y="318" width="66" height="32" />
+                <rect x="352" y="318" width="66" height="32" fill="none" stroke="#c8dc1e" stroke-width="4" />
+                <path d="M374 318v32M396 318v32" stroke="#201c1d" stroke-width="3" />
+                <rect x="344" y="350" width="82" height="7" fill="#c8dc1e" />
+              </g>
+              <rect x="297" y="358" width="46" height="74" fill="#e8d21c" stroke="#c8dc1e" stroke-width="3" />
+              <rect x="302" y="364" width="16" height="28" fill="#6a8f3e" />
+              <rect x="322" y="364" width="16" height="28" fill="#6a8f3e" />
+              <rect x="302" y="398" width="16" height="28" fill="#6a8f3e" />
+              <rect x="322" y="398" width="16" height="28" fill="#6a8f3e" />
+              <rect x="286" y="432" width="68" height="8" fill="#8f8f8f" />
+              <rect x="278" y="440" width="84" height="8" fill="#a6a6a6" />
+              <ellipse cx="226" cy="440" rx="76" ry="21" fill="#c9d41f" filter="url(#grain)" />
+              <ellipse cx="414" cy="440" rx="76" ry="21" fill="#c9d41f" filter="url(#grain)" />
+            </g>
+
+            <text class="haus-word" x="320" y="560" font-size="132" text-anchor="middle">HAUS</text>
+
+            <g transform="translate(404 576)">
+              <g class="plate-group">
+                <rect width="132" height="50" rx="6" fill="#2a9d5c" />
+                <rect x="5" y="5" width="122" height="40" rx="3" fill="none" stroke="#fff" stroke-width="3" />
+                <text class="plate-text" x="66" y="37" font-size="32" fill="#fff" text-anchor="middle">313</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="today" aria-labelledby="today-title">
+        <div class="wrap">
+          <div class="today__card" data-reveal>
+            <span class="plate">313</span>
+            <div>
+              <h2 id="today-title">Today at the Haus</h2>
+              <p class="status" data-status>Checking if we're open</p>
+            </div>
+            <div>
+              <p class="today__hours" data-today-hours></p>
+              <a class="button button--ghost" href="/hours">All hours</a>
+            </div>
           </div>
         </div>
-        <img
-          class="hero__sign"
-          src="/assets/logo.webp"
-          alt="Smoke Haus 313 logo, a red house with smoke rising off the roof"
-          width="348"
-          height="348"
-          fetchpriority="high"
-        />
       </section>
 
-      <!-- Shopify product board. Stays hidden until data-shopify-enabled is "true" and the collection is public. -->
-      <section
-        class="shop"
-        id="shop"
-        aria-labelledby="shop-title"
-        hidden
-        data-shopify-catalog
-        data-shopify-enabled="false"
-      >
-        <h2 id="shop-title">In the store right now</h2>
-        <p class="section-note">In-store prices. No online ordering, come grab it.</p>
-        <div data-shopify-mount></div>
-        <p class="section-note" data-shopify-error hidden>
-          The product list didn't load. DM us on Instagram and we'll tell you what's in.
-        </p>
-        <template data-shopify-template>
-          <shopify-store
-            store-domain="https://qb031j-sr.myshopify.com"
-            country="US"
-            language="en"
-          ></shopify-store>
-          <shopify-context type="collection" handle="smokehaus-313-shop">
-            <template>
-              <shopify-list-context
-                class="shop__grid"
-                type="product"
-                query="collection.products"
-                first="12"
-              >
-                <template>
-                  <article class="product">
-                    <shopify-media
-                      query="product.selectedOrFirstAvailableVariant.image"
-                      width="400"
-                      height="400"
-                      max-images="1"
-                    ></shopify-media>
-                    <h3><shopify-data query="product.title"></shopify-data></h3>
-                    <p>
-                      <shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
-                    </p>
-                  </article>
-                </template>
-              </shopify-list-context>
-            </template>
-            <p class="section-note" shopify-loading-placeholder>Loading what's in stock…</p>
-          </shopify-context>
-        </template>
-      </section>
+      <svg class="divider" data-reveal viewBox="0 0 900 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 26 C 90 4, 150 38, 240 20 S 380 2, 450 22 S 600 40, 680 18 S 830 6, 896 22" />
+      </svg>
 
-      <!-- General smoke shop categories. Check them against the real shelves before launch. -->
-      <section class="shelves" id="shelves" aria-labelledby="shelves-title">
-        <h2 id="shelves-title">On the shelves</h2>
-        <ul class="shelf-list">
-          <li>
-            <h3>Papers &amp; cones</h3>
-            <p>Rolling papers, pre-rolled cones, wraps, tips and trays.</p>
-          </li>
-          <li>
-            <h3>Glass</h3>
-            <p>Hand pipes, water pipes and bubblers.</p>
-          </li>
-          <li>
-            <h3>Vapes</h3>
-            <p>Disposables, batteries and chargers.</p>
-          </li>
-          <li>
-            <h3>Grinders</h3>
-            <p>Pocket size on up.</p>
-          </li>
-          <li>
-            <h3>Lighters &amp; torches</h3>
-            <p>Everyday lighters and refillable torches.</p>
-          </li>
-          <li>
-            <h3>The small stuff</h3>
-            <p>Jars, screens, cleaner, all the things you run out of.</p>
-          </li>
-        </ul>
-        <p class="section-note">
-          Stock moves fast. After something specific? DM us before you make the trip.
-        </p>
-      </section>
-
-      <section class="board" id="hours" aria-labelledby="hours-title">
-        <div class="board__hours">
-          <h2 id="hours-title">Hours</h2>
-          <p class="status" data-status aria-live="polite">Checking today's hours</p>
-          <!-- The only place hours live. app.js reads data-open/data-close (24h, Eastern). -->
-          <table class="hours">
-            <caption class="visually-hidden">Weekly hours, Eastern time</caption>
-            <tbody>
-              <tr data-day="Mon" data-open="12:00" data-close="18:00"><th scope="row">Monday</th><td>12 – 6 PM</td></tr>
-              <tr data-day="Tue" data-open="10:00" data-close="16:00"><th scope="row">Tuesday</th><td>10 AM – 4 PM</td></tr>
-              <tr data-day="Wed" data-open="12:00" data-close="18:00"><th scope="row">Wednesday</th><td>12 – 6 PM</td></tr>
-              <tr data-day="Thu" data-open="12:00" data-close="18:00"><th scope="row">Thursday</th><td>12 – 6 PM</td></tr>
-              <tr data-day="Fri" data-open="12:00" data-close="19:00"><th scope="row">Friday</th><td>12 – 7 PM</td></tr>
-              <tr data-day="Sat" data-open="11:00" data-close="19:00"><th scope="row">Saturday</th><td>11 AM – 7 PM</td></tr>
-              <tr data-day="Sun" data-open="13:00" data-close="18:00"><th scope="row">Sunday</th><td>1 – 6 PM</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="board__visit" id="visit">
-          <h2>Finding us</h2>
-          <p>
-            We're in Detroit. The street address goes up here soon. Until then,
-            send us a DM and we'll point you in.
-          </p>
-          <a
-            class="button button--red"
-            href="https://www.instagram.com/smoke_haus313/"
-            target="_blank"
-            rel="noreferrer"
-          >Message @smoke_haus313</a>
-          <p class="board__fine">Bring a valid ID.</p>
+      <section class="teaser" aria-labelledby="teaser-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="teaser-title" class="lettered">On the shelves</h2>
+            <a class="button" href="/shop">Go to the shop</a>
+          </div>
+          <div class="teaser__row">
+            <article class="shelf shelf--lead" data-reveal>
+              <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+                <rect class="ln" x="17" y="7" width="30" height="26" rx="2" transform="rotate(-8 32 20)" />
+                <rect class="fl" x="8" y="26" width="48" height="30" rx="4" />
+                <rect class="fl-red" x="8" y="38" width="48" height="8" />
+                <rect class="ln" x="8" y="26" width="48" height="30" rx="4" />
+              </svg>
+              <h3>Papers &amp; cones</h3>
+              <p>Rolling papers, cones, wraps, tips and trays.</p>
+            </article>
+            <article class="shelf" data-reveal style="--delay: 120ms">
+              <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+                <path class="vapor" d="M20 22 C14 16 26 12 20 4" />
+                <path class="fl-teal" d="M6 28 h28 a14 14 0 0 1 -28 0z" />
+                <path class="fl-teal" d="M30 30 L56 19 L58 25 L32 36 Z" />
+                <path class="ln" d="M6 28 h28 a14 14 0 0 1 -28 0z M30 30 L56 19 L58 25 L32 36" />
+              </svg>
+              <h3>Glass</h3>
+              <p>Hand pipes, water pipes and bubblers.</p>
+            </article>
+            <article class="shelf" data-reveal style="--delay: 240ms">
+              <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+                <path class="vapor" d="M32 4 C26 -2 38 -6 32 -12" />
+                <rect class="fl" x="27" y="6" width="10" height="10" rx="3" />
+                <rect class="fl-teal" x="24" y="14" width="16" height="44" rx="6" />
+                <rect class="ln" x="24" y="14" width="16" height="44" rx="6" />
+                <circle class="fl" cx="32" cy="40" r="3.5" />
+              </svg>
+              <h3>Vapes</h3>
+              <p>Disposables, batteries and chargers.</p>
+            </article>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p><strong>Smoke Haus 313</strong>, Detroit. 21 and up.</p>
-      <p>
+      <div class="wrap">
+        <div class="foot-brand">
+          <span class="plate">313</span>
+          <p>Smoke Haus 313, Detroit. 21 and up.</p>
+        </div>
         <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">@smoke_haus313</a>
-      </p>
+        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause the smoke</button>
+      </div>
     </footer>
   </body>
 </html>

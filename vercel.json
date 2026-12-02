@@ -2,9 +2,7 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/pull-up", "destination": "/", "permanent": false },
-    { "source": "/shelves", "destination": "/#shelves", "permanent": false },
-    { "source": "/hours", "destination": "/#hours", "permanent": false },
-    { "source": "/contact", "destination": "/#visit", "permanent": false },
-    { "source": "/shop", "destination": "/#shop", "permanent": false }
+    { "source": "/shelves", "destination": "/shop", "permanent": false },
+    { "source": "/contact", "destination": "/hours", "permanent": false }
   ]
 }
