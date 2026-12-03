@@ -75,7 +75,7 @@
             <p class="status" data-status aria-live="polite">Checking if we're open</p>
             <div class="hero__actions">
               <a class="button" href="/shop">See what's in the shop</a>
-              <a class="button button--ghost" href="/hours">Hours &amp; Instagram</a>
+              <a class="scribble" href="/hours">Hours &amp; Instagram</a>
             </div>
           </div>
 
@@ -149,25 +149,17 @@
         </div>
       </section>
 
+      <!-- Today's hours on a strip of lime tape slapped across the page. -->
       <section class="today" aria-labelledby="today-title">
-        <div class="wrap">
-          <div class="today__card" data-reveal>
-            <span class="plate">313</span>
-            <div>
-              <h2 id="today-title">Today at the Haus</h2>
-              <p class="status" data-status>Checking if we're open</p>
-            </div>
-            <div>
-              <p class="today__hours" data-today-hours></p>
-              <a class="button button--ghost" href="/hours">All hours</a>
-            </div>
+        <div class="tape">
+          <div class="tape__inner">
+            <h2 id="today-title">Today at the Haus</h2>
+            <p class="today__hours" data-today-hours></p>
+            <p class="status" data-status>Checking if we're open</p>
+            <a href="/hours">All hours</a>
           </div>
         </div>
       </section>
-
-      <svg class="divider" data-reveal viewBox="0 0 900 40" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M4 26 C 90 4, 150 38, 240 20 S 380 2, 450 22 S 600 40, 680 18 S 830 6, 896 22" />
-      </svg>
 
       <section class="teaser" aria-labelledby="teaser-title">
         <div class="wrap">
