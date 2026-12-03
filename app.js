@@ -96,8 +96,8 @@ function renderHours() {
   document.querySelectorAll("[data-hours-table] tr").forEach((row) => {
     row.classList.toggle("is-today", row.dataset.day === now.day);
   });
-  // The neon OPEN sign is only switched on while the shop is open, like the real one.
-  document.querySelectorAll("[data-neon]").forEach((el) => {
+  // The house windows and the neon OPEN sign only light up while the shop is open.
+  document.querySelectorAll("[data-haus], [data-neon]").forEach((el) => {
     el.classList.toggle("is-open", status.open);
   });
 }

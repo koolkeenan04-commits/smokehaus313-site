@@ -19,6 +19,11 @@
   --sign: #2a9d5c;
   --tube-red: #ff3b30;
   --tube-blue: #3f9bff;
+  /* Logo colors, used only inside the house drawing on Home. */
+  --teal: #00a39a;
+  --pink: #ff3fd2;
+  --cyan: #3fe3ff;
+  --window: #ffe25a;
   --wrap: 1240px;
   --gutter: clamp(18px, 4.5vw, 56px);
   --display: Anton, "Arial Narrow", Impact, sans-serif;
@@ -512,6 +517,149 @@ p {
   margin-top: 34px;
 }
 
+/* ---------- The logo, redrawn: house, arched SMOKE, neon smoke wisps, 313 plate ---------- */
+.haus {
+  width: 100%;
+  max-width: 600px;
+  justify-self: center;
+  overflow: visible;
+}
+
+.haus text {
+  font-family: "Bowlby One", var(--display);
+}
+
+.haus .smoke-word {
+  fill: var(--lime);
+  stroke: var(--teal);
+  stroke-width: 7px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.haus .haus-word {
+  fill: var(--teal);
+  stroke: var(--lime);
+  stroke-width: 5px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.haus .plate-text {
+  font-family: var(--sans);
+  font-weight: 800;
+}
+
+/* Letters of SMOKE drop onto the arc one after another on first load. */
+.haus .smoke-word tspan {
+  animation: letter-drop 700ms var(--ease-out) both;
+}
+
+.haus .smoke-word tspan:nth-child(2) { animation-delay: 80ms; }
+.haus .smoke-word tspan:nth-child(3) { animation-delay: 160ms; }
+.haus .smoke-word tspan:nth-child(4) { animation-delay: 240ms; }
+.haus .smoke-word tspan:nth-child(5) { animation-delay: 320ms; }
+
+@keyframes letter-drop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.haus .house {
+  animation: house-in 900ms var(--ease-out) both 150ms;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.haus .haus-word,
+.haus .plate-group {
+  animation: house-in 800ms var(--ease-out) both 420ms;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes house-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Window light: dark glass when closed, warm light that flickers on when open. */
+.window-glass {
+  fill: #23323c;
+  transition: fill 400ms ease;
+}
+
+.haus.is-open .window-glass {
+  fill: var(--window);
+  filter: drop-shadow(0 0 6px var(--window)) drop-shadow(0 0 16px rgba(255, 226, 90, 0.7));
+  animation: lights-on 1.1s steps(1, end) both 900ms;
+}
+
+/* Neon smoke wisps beside the house, as in the logo. They sway slowly. */
+.wisp {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.wisp--pink {
+  filter: drop-shadow(0 0 3px var(--pink)) drop-shadow(0 0 9px var(--pink));
+  animation: sway 7s ease-in-out infinite;
+}
+
+.wisp--cyan {
+  filter: drop-shadow(0 0 3px var(--cyan)) drop-shadow(0 0 9px var(--cyan));
+  animation: sway 8s ease-in-out infinite reverse;
+}
+
+.wisp--lime {
+  stroke-width: 5;
+  filter: drop-shadow(0 0 3px var(--lime)) drop-shadow(0 0 8px var(--lime));
+  animation: sway 6s ease-in-out infinite 1s;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg) scaleY(1); }
+  50% { transform: rotate(2.5deg) scaleY(1.04); }
+}
+
+/* Chimney puffs rise, spread and fade. */
+.puff {
+  fill: #fff;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: puff 6s ease-out infinite;
+}
+
+.puff:nth-child(odd) {
+  filter: drop-shadow(0 0 6px var(--pink));
+}
+
+.puff:nth-child(even) {
+  filter: drop-shadow(0 0 6px var(--cyan));
+}
+
+.puff:nth-child(2) { animation-delay: 1.5s; }
+.puff:nth-child(3) { animation-delay: 3s; }
+.puff:nth-child(4) { animation-delay: 4.5s; }
+
+@keyframes puff {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  12% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-46px, -150px) scale(3.2); }
+}
+
 /* Three facts in a strip, split by hairlines. */
 .facts {
   border-block: 1px solid var(--line);
@@ -884,10 +1032,9 @@ p {
     padding-block: 40px 64px;
   }
 
-  .hero .sign {
-    max-width: 440px;
-    width: 100%;
-    justify-self: center;
+  .hero .haus {
+    order: -1;
+    max-width: 460px;
   }
 
   .facts .wrap {

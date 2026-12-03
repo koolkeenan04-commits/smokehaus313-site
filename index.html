@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Overpass:wght@400;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&family=Overpass:wght@400;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -77,30 +77,73 @@
             </div>
           </div>
 
-          <!-- The shop's OPEN sign: switched on only while the shop is open. -->
-          <figure class="sign" data-neon>
-            <svg viewBox="0 0 420 250" role="img" aria-label="Neon OPEN sign. It's lit while the shop is open.">
-              <defs>
-                <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <path d="M8 0H0V8" fill="none" stroke="#262223" stroke-width="1" />
-                </pattern>
-                <rect id="tube-border" x="24" y="48" width="372" height="130" rx="28" />
-                <path id="tube-word" d="M84 78 C64 78 55 94 55 113 C55 132 64 148 84 148 C104 148 113 132 113 113 C113 94 104 78 84 78 Z M139 148 V78 H172 C190 78 198 88 198 102 C198 116 190 126 172 126 H139 M281 78 H223 V148 H281 M223 113 H270 M307 148 V78 L365 148 V78" />
-              </defs>
-              <path class="sign__chain" d="M110 0 V32 M310 0 V32" />
-              <rect class="sign__back" x="4" y="32" width="412" height="162" rx="10" />
-              <rect x="4" y="32" width="412" height="162" rx="10" fill="url(#mesh)" />
-              <g class="border">
-                <use class="tube-glass" href="#tube-border" />
-                <use class="tube-core" href="#tube-border" />
+          <!-- The logo, redrawn: the windows light up while the shop is open. -->
+          <svg class="haus" data-haus viewBox="0 0 640 640" role="img" aria-labelledby="haus-title">
+            <title id="haus-title">Smoke Haus 313: a red house with neon smoke curling off it</title>
+            <defs>
+              <path id="smoke-arc" d="M 100 262 Q 320 22 540 262" />
+              <filter id="grain" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="noise" />
+                <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.75" result="specks" />
+                <feComposite in="specks" in2="SourceGraphic" operator="in" result="clipped" />
+                <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="clipped" /></feMerge>
+              </filter>
+            </defs>
+
+            <g class="smoke-side">
+              <path class="wisp wisp--pink" d="M232 352 C170 350 205 300 160 290 C115 280 150 236 120 220 C98 208 112 182 104 168" />
+              <path class="wisp wisp--cyan" d="M408 352 C470 350 435 300 480 290 C525 280 490 236 520 220 C542 208 528 182 536 168" />
+              <path class="wisp wisp--lime" d="M420 340 C468 334 458 302 498 296 C530 290 514 258 544 242" />
+            </g>
+
+            <g class="puffs" aria-hidden="true">
+              <circle class="puff" cx="403" cy="226" r="9" />
+              <circle class="puff" cx="403" cy="226" r="9" />
+              <circle class="puff" cx="403" cy="226" r="9" />
+              <circle class="puff" cx="403" cy="226" r="9" />
+            </g>
+
+            <text class="smoke-word" font-size="96" text-anchor="middle">
+              <textPath href="#smoke-arc" startOffset="50%"><tspan>S</tspan><tspan>M</tspan><tspan>O</tspan><tspan>K</tspan><tspan>E</tspan></textPath>
+            </text>
+
+            <g class="house">
+              <rect x="392" y="232" width="22" height="50" fill="#e0119d" />
+              <rect x="204" y="296" width="232" height="136" fill="#a80000" filter="url(#grain)" />
+              <polygon points="176,306 320,222 464,306" fill="#a80000" stroke="#c8dc1e" stroke-width="6" stroke-linejoin="round" filter="url(#grain)" />
+              <g>
+                <rect class="window-glass" x="222" y="318" width="66" height="32" />
+                <rect x="222" y="318" width="66" height="32" fill="none" stroke="#c8dc1e" stroke-width="4" />
+                <path d="M244 318v32M266 318v32" stroke="#201c1d" stroke-width="3" />
+                <rect x="214" y="350" width="82" height="7" fill="#c8dc1e" />
               </g>
-              <g class="word">
-                <use class="tube-glass" href="#tube-word" />
-                <use class="tube-core" href="#tube-word" />
+              <g>
+                <rect class="window-glass" x="352" y="318" width="66" height="32" />
+                <rect x="352" y="318" width="66" height="32" fill="none" stroke="#c8dc1e" stroke-width="4" />
+                <path d="M374 318v32M396 318v32" stroke="#201c1d" stroke-width="3" />
+                <rect x="344" y="350" width="82" height="7" fill="#c8dc1e" />
               </g>
-              <path class="sign__cord" d="M210 194 C210 220 186 222 180 250" />
-            </svg>
-          </figure>
+              <rect x="297" y="358" width="46" height="74" fill="#e8d21c" stroke="#c8dc1e" stroke-width="3" />
+              <rect x="302" y="364" width="16" height="28" fill="#6a8f3e" />
+              <rect x="322" y="364" width="16" height="28" fill="#6a8f3e" />
+              <rect x="302" y="398" width="16" height="28" fill="#6a8f3e" />
+              <rect x="322" y="398" width="16" height="28" fill="#6a8f3e" />
+              <rect x="286" y="432" width="68" height="8" fill="#8f8f8f" />
+              <rect x="278" y="440" width="84" height="8" fill="#a6a6a6" />
+              <ellipse cx="226" cy="440" rx="76" ry="21" fill="#c9d41f" filter="url(#grain)" />
+              <ellipse cx="414" cy="440" rx="76" ry="21" fill="#c9d41f" filter="url(#grain)" />
+            </g>
+
+            <text class="haus-word" x="320" y="560" font-size="132" text-anchor="middle">HAUS</text>
+
+            <g transform="translate(404 576)">
+              <g class="plate-group">
+                <rect width="132" height="50" rx="6" fill="#2a9d5c" />
+                <rect x="5" y="5" width="122" height="40" rx="3" fill="none" stroke="#fff" stroke-width="3" />
+                <text class="plate-text" x="66" y="37" font-size="32" fill="#fff" text-anchor="middle">313</text>
+              </g>
+            </g>
+          </svg>
         </div>
       </section>
 
