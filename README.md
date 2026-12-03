@@ -2,7 +2,7 @@
 
 Static site for Smoke Haus 313, a smoke shop in Livonia, Michigan. Plain HTML, CSS and JS, no build step. Deployed on Vercel from the `main` branch of this repo.
 
-The look is a back-room shop at night: grainy near-black, square edges, hairline rules, Anton condensed caps with IBM Plex Mono labels. Lime from the logo is the one accent. The Home and Hours pages hang a drawn neon OPEN sign that only switches on while the shop is open.
+The look is a back-room shop at night: grainy near-black, square edges, hairline rules, Anton condensed caps with IBM Plex Mono labels. Lime from the logo is the one accent. Home has the logo redrawn as an animated SVG house (its windows light up while the shop is open). Hours hangs a drawn neon OPEN sign that only switches on while the shop is open.
 
 ## Files
 
