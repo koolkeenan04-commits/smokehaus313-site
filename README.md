@@ -6,7 +6,7 @@ The look is built off the logo: charcoal ground, lime/teal lettering, the red ho
 
 ## Files
 
-- `index.html` (Home), `shop.html` (Shop), `hours.html` (Hours + Instagram + finding us)
+- `index.html` (Home), `shop.html` (Shop), `hours.html` (Hours + Instagram + finding us), `interview.html` (the interview Google Form, embedded; Google makes people sign in before sending)
 - `styles.css`: all styling and animations
 - `app.js`: hours and open/closed status, age check, smoke pause button, scroll reveals, Shopify loader
 - `vercel.json`: clean URLs (`/shop`, `/hours`) and redirects from old URLs (`/shelves`, `/contact`, `/pull-up`)

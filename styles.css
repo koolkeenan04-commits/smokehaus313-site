@@ -968,6 +968,41 @@ p {
   font-size: 1.3rem;
 }
 
+/* ---------- Form ---------- */
+/* Google's form is white, so it sits in a teal-framed card like the other cards on the site. */
+.form-frame {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px;
+  border: 3px solid var(--teal);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 8px 8px 0 var(--teal-deep);
+}
+
+.form-frame iframe {
+  display: block;
+  width: 100%;
+  height: 1100px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.form-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  max-width: 760px;
+  margin: 32px auto 0;
+  color: var(--muted);
+}
+
+.form-help p {
+  max-width: 44ch;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 2px solid var(--char-3);
@@ -1083,6 +1118,24 @@ p {
   .hours th,
   .hours td {
     padding-inline: 8px;
+  }
+}
+
+/* Five nav items on a phone: tighten so they fit without scrolling sideways. */
+@media (max-width: 430px) {
+  .site-nav {
+    gap: 0;
+  }
+
+  .site-nav a,
+  .site-nav .nav-ig {
+    padding: 0 7px;
+    font-size: 0.82rem;
+  }
+
+  .brand img {
+    width: 44px;
+    height: 44px;
   }
 }
 
