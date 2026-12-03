@@ -6,15 +6,16 @@
     <title>Hours &amp; Instagram | Smoke Haus 313</title>
     <meta
       name="description"
-      content="Smoke Haus 313 hours, Detroit time, with a live open or closed sign. Follow @smoke_haus313 on Instagram for updates."
+      content="Smoke Haus 313 hours in Livonia, MI, Eastern time, with a live neon OPEN sign. Follow @smoke_haus313 on Instagram for updates."
     />
     <meta property="og:title" content="Hours | Smoke Haus 313" />
-    <meta name="theme-color" content="#201c1d" />
+    <meta property="og:description" content="Smoke shop in Livonia, MI. 21 and up. @smoke_haus313" />
+    <meta name="theme-color" content="#121011" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Overpass:wght@400;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -23,12 +24,12 @@
   </head>
   <body>
     <dialog class="age-check" aria-labelledby="age-check-title" data-age-check>
-      <img src="/assets/logo.webp" alt="Smoke Haus 313" width="150" height="150" />
+      <img src="/assets/logo.webp" alt="Smoke Haus 313" width="120" height="120" />
       <h2 id="age-check-title">Are you 21 or older?</h2>
       <p>You have to be 21 to shop with us, in the store or on here.</p>
       <div class="age-check__actions">
         <button class="button" type="button" data-age-yes>Yes, I'm 21+</button>
-        <a class="button button--ghost" href="https://www.google.com/">No, take me back</a>
+        <a class="arrow-link" href="https://www.google.com/">No, take me back</a>
       </div>
     </dialog>
     <script>
@@ -45,7 +46,7 @@
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/">
-          <img src="/assets/logo.webp" alt="" width="54" height="54" />
+          <img src="/assets/logo.webp" alt="" width="44" height="44" />
           <span>Smoke Haus 313</span>
         </a>
         <nav class="site-nav" aria-label="Main">
@@ -63,67 +64,80 @@
     <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <h1 class="lettered">Hours
-          <svg class="title-smoke" viewBox="0 0 90 120" aria-hidden="true">
-            <path d="M30 116 C10 96 46 84 26 62 C10 44 40 30 28 6" />
-            <path d="M52 116 C70 98 40 86 60 66 C76 50 54 36 64 16" />
-          </svg>
-          </h1>
-          <p>When the sign's lit, we're open. All times are Detroit time.</p>
+          <p class="kicker">Livonia, Michigan &middot; Eastern time</p>
+          <h1>Hours</h1>
+          <p>If the sign's lit, we're open.</p>
         </div>
       </section>
 
       <div class="wrap hours-layout">
-        <div>
-          <div class="neon" data-neon>
-            <svg viewBox="0 0 460 110" aria-hidden="true">
-              <text class="neon-open" data-neon-word x="230" y="88" text-anchor="middle">OPEN</text>
-            </svg>
-            <p class="status" data-status aria-live="polite">Checking if we're open</p>
-          </div>
+        <figure class="sign" data-neon>
+          <svg viewBox="0 0 420 250" role="img" aria-label="Neon OPEN sign. It's lit while the shop is open.">
+            <defs>
+              <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+                <path d="M8 0H0V8" fill="none" stroke="#262223" stroke-width="1" />
+              </pattern>
+              <rect id="tube-border" x="24" y="48" width="372" height="130" rx="28" />
+              <path id="tube-word" d="M84 78 C64 78 55 94 55 113 C55 132 64 148 84 148 C104 148 113 132 113 113 C113 94 104 78 84 78 Z M139 148 V78 H172 C190 78 198 88 198 102 C198 116 190 126 172 126 H139 M281 78 H223 V148 H281 M223 113 H270 M307 148 V78 L365 148 V78" />
+            </defs>
+            <path class="sign__chain" d="M110 0 V32 M310 0 V32" />
+            <rect class="sign__back" x="4" y="32" width="412" height="162" rx="10" />
+            <rect x="4" y="32" width="412" height="162" rx="10" fill="url(#mesh)" />
+            <g class="border">
+              <use class="tube-glass" href="#tube-border" />
+              <use class="tube-core" href="#tube-border" />
+            </g>
+            <g class="word">
+              <use class="tube-glass" href="#tube-word" />
+              <use class="tube-core" href="#tube-word" />
+            </g>
+            <path class="sign__cord" d="M210 194 C210 220 186 222 180 250" />
+          </svg>
+          <figcaption><p class="status" data-status aria-live="polite">Checking if we're open</p></figcaption>
+        </figure>
 
-          <section class="placard" aria-labelledby="week-title">
-            <h2 id="week-title">This week</h2>
-            <p class="tz">Eastern time</p>
-            <table class="hours">
-              <caption class="visually-hidden">Weekly hours</caption>
-              <tbody data-hours-table></tbody>
-            </table>
-            <noscript><p>Hours are on our Instagram, @smoke_haus313.</p></noscript>
-          </section>
-        </div>
+        <section class="door" aria-labelledby="week-title">
+          <h2 id="week-title">Store hours</h2>
+          <p class="tz">Eastern time</p>
+          <table class="hours">
+            <caption class="visually-hidden">Weekly hours</caption>
+            <tbody data-hours-table></tbody>
+          </table>
+          <noscript><p>Hours are on our Instagram, @smoke_haus313.</p></noscript>
+        </section>
+      </div>
 
-        <div>
-          <section class="side-card ig-card" aria-labelledby="ig-title" data-reveal>
-            <h2 id="ig-title">Instagram</h2>
-            <p class="handle">@smoke_haus313</p>
-            <p>Updates and hour changes go up here first. DM us with stock questions too.</p>
-            <a class="button" href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>
-              Follow on Instagram
-            </a>
-          </section>
+      <div class="wrap info-grid">
+        <section class="info" aria-labelledby="ig-title" data-reveal>
+          <p class="kicker" id="ig-title">Instagram</p>
+          <h2>@smoke_haus313</h2>
+          <p>Hour changes and new stock go up here first. DM us with stock questions too.</p>
+          <a class="button" href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>
+            Follow us
+          </a>
+        </section>
 
-          <section class="side-card" aria-labelledby="find-title" data-reveal style="--delay: 120ms">
-            <h2 id="find-title">Finding us</h2>
-            <p>
-              We're in Detroit. The street address goes up here soon. Until then,
-              send us a DM and we'll point you in.
-            </p>
-            <p>Bring a valid ID.</p>
-          </section>
-        </div>
+        <section class="info" aria-labelledby="find-title" data-reveal style="--delay: 100ms">
+          <p class="kicker" id="find-title">Finding us</p>
+          <h2>Livonia, MI</h2>
+          <p>The street address goes up here soon. Until then, send us a DM and we'll point you in.</p>
+          <p>Bring a valid ID. 21 and up, no exceptions.</p>
+        </section>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="wrap">
-        <div class="foot-brand">
-          <span class="plate">313</span>
-          <p>Smoke Haus 313, Detroit. 21 and up.</p>
+        <p class="footer-mark" aria-hidden="true">Smoke Haus 313</p>
+        <div class="foot-row">
+          <div class="foot-brand">
+            <span class="plate">313</span>
+            <p>Livonia, MI. 21 and up.</p>
+          </div>
+          <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">@smoke_haus313</a>
+          <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause motion</button>
         </div>
-        <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">@smoke_haus313</a>
-        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause the smoke</button>
       </div>
     </footer>
   </body>

@@ -6,15 +6,16 @@
     <title>Interview | Smoke Haus 313</title>
     <meta
       name="description"
-      content="Fill out the Smoke Haus 313 interview form right here on the site."
+      content="Fill out the Smoke Haus 313 interview form."
     />
     <meta property="og:title" content="Interview | Smoke Haus 313" />
-    <meta name="theme-color" content="#201c1d" />
+    <meta property="og:description" content="Smoke shop in Livonia, MI. 21 and up. @smoke_haus313" />
+    <meta name="theme-color" content="#121011" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@400;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Overpass:wght@400;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -23,12 +24,12 @@
   </head>
   <body>
     <dialog class="age-check" aria-labelledby="age-check-title" data-age-check>
-      <img src="/assets/logo.webp" alt="Smoke Haus 313" width="150" height="150" />
+      <img src="/assets/logo.webp" alt="Smoke Haus 313" width="120" height="120" />
       <h2 id="age-check-title">Are you 21 or older?</h2>
       <p>You have to be 21 to shop with us, in the store or on here.</p>
       <div class="age-check__actions">
         <button class="button" type="button" data-age-yes>Yes, I'm 21+</button>
-        <a class="button button--ghost" href="https://www.google.com/">No, take me back</a>
+        <a class="arrow-link" href="https://www.google.com/">No, take me back</a>
       </div>
     </dialog>
     <script>
@@ -45,7 +46,7 @@
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/">
-          <img src="/assets/logo.webp" alt="" width="54" height="54" />
+          <img src="/assets/logo.webp" alt="" width="44" height="44" />
           <span>Smoke Haus 313</span>
         </a>
         <nav class="site-nav" aria-label="Main">
@@ -63,46 +64,35 @@
     <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <h1 class="lettered">Interview
-          <svg class="title-smoke" viewBox="0 0 90 120" aria-hidden="true">
-            <path d="M30 116 C10 96 46 84 26 62 C10 44 40 30 28 6" />
-            <path d="M52 116 C70 98 40 86 60 66 C76 50 54 36 64 16" />
-          </svg>
-          </h1>
-          <p>Fill out the interview form right here. Google asks you to sign in before you can send it.</p>
+          <p class="kicker">Working at the Haus</p>
+          <h1>Interview</h1>
+          <p>Fill out the interview form below. Google asks you to sign in before you can send it.</p>
         </div>
       </section>
 
-      <section class="wrap section-pad" aria-label="Interview form">
-        <!-- Google Form embed. The form requires Google sign-in, so the "open in Google Forms" link stays as the way through when the frame can't show it. -->
-        <div class="form-frame" data-reveal>
-          <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLSc-YB5kDTl-cPdrlB30XRVS8mk7oflGsX2vDJBV7IvCwIyGlA/viewform?embedded=true"
-            title="Smoke Haus 313 interview form"
-            width="640"
-            height="1100"
-          >Loading the form…</iframe>
+      <section class="wrap" aria-label="Interview form">
+        <div class="form-sheet" data-reveal>
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc-YB5kDTl-cPdrlB30XRVS8mk7oflGsX2vDJBV7IvCwIyGlA/viewform?embedded=true"
+            title="Smoke Haus 313 interview form" width="640" height="1100">Loading the form…</iframe>
         </div>
         <div class="form-help">
           <p>Form not showing, or asking you to sign in? Open it in Google Forms, sign in, and send it from there.</p>
-          <a
-            class="button button--ghost"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSc-YB5kDTl-cPdrlB30XRVS8mk7oflGsX2vDJBV7IvCwIyGlA/viewform"
-            target="_blank"
-            rel="noreferrer"
-          >Open in Google Forms</a>
+          <a class="arrow-link" href="https://docs.google.com/forms/d/e/1FAIpQLSc-YB5kDTl-cPdrlB30XRVS8mk7oflGsX2vDJBV7IvCwIyGlA/viewform" target="_blank" rel="noreferrer">Open in Google Forms <span aria-hidden="true">&rarr;</span></a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="wrap">
-        <div class="foot-brand">
-          <span class="plate">313</span>
-          <p>Smoke Haus 313, Detroit. 21 and up.</p>
+        <p class="footer-mark" aria-hidden="true">Smoke Haus 313</p>
+        <div class="foot-row">
+          <div class="foot-brand">
+            <span class="plate">313</span>
+            <p>Livonia, MI. 21 and up.</p>
+          </div>
+          <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">@smoke_haus313</a>
+          <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause motion</button>
         </div>
-        <a href="https://www.instagram.com/smoke_haus313/" target="_blank" rel="noreferrer">@smoke_haus313</a>
-        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause the smoke</button>
       </div>
     </footer>
   </body>

@@ -1,4 +1,4 @@
-// Weekly hours, Detroit time, 24h. This is the only place hours live: the Hours page
+// Weekly hours, Eastern time (the shop is in Livonia, MI), 24h. This is the only place hours live: the Hours page
 // table, the "Today" card and every open/closed line are built from it.
 const HOURS = [
   { day: "Mon", name: "Monday", open: "12:00", close: "18:00" },
@@ -32,7 +32,7 @@ function formatRange(entry) {
   return `${formatTime(toMinutes(entry.open))} – ${formatTime(toMinutes(entry.close))}`;
 }
 
-// The shop runs on Detroit time, whatever the visitor's clock says.
+// The shop runs on Eastern time (America/Detroit zone), whatever the visitor's clock says.
 function detroitNow() {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Detroit",
@@ -91,17 +91,14 @@ function renderHours() {
     el.classList.toggle("is-open", status.open);
   });
   document.querySelectorAll("[data-today-hours]").forEach((el) => {
-    el.textContent = today ? `${today.name}: ${formatRange(today)}` : "Closed today";
+    el.textContent = today ? formatRange(today) : "Closed today";
   });
   document.querySelectorAll("[data-hours-table] tr").forEach((row) => {
     row.classList.toggle("is-today", row.dataset.day === now.day);
   });
-  // The house windows and the neon sign light up only while the shop is open.
-  document.querySelectorAll("[data-haus], [data-neon]").forEach((el) => {
+  // The neon OPEN sign is only switched on while the shop is open, like the real one.
+  document.querySelectorAll("[data-neon]").forEach((el) => {
     el.classList.toggle("is-open", status.open);
-  });
-  document.querySelectorAll("[data-neon-word]").forEach((el) => {
-    el.textContent = status.open ? "OPEN" : "CLOSED";
   });
 }
 
@@ -126,7 +123,7 @@ function setupAgeCheck() {
   });
 }
 
-// Smoke loops forever, so visitors get a pause button (remembered across pages).
+// The neon buzz loops forever, so visitors get a pause button (remembered across pages).
 function setupMotionToggle() {
   const root = document.documentElement;
   const buttons = document.querySelectorAll("[data-motion-toggle]");
@@ -139,7 +136,7 @@ function setupMotionToggle() {
     root.classList.toggle("motion-paused", paused);
     buttons.forEach((button) => {
       button.setAttribute("aria-pressed", String(paused));
-      button.textContent = paused ? "Play the smoke" : "Pause the smoke";
+      button.textContent = paused ? "Play motion" : "Pause motion";
     });
   };
 
